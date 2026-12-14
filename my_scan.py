@@ -7,9 +7,13 @@ result = subprocess.run(["nmap", "-sn" , NETWORK], capture_output = True, text =
 
 lines = result.stdout.splitlines()
 
+listIP = []
 for line in lines:
     if line.startswith("Nmap scan report for"):
-        result= line.split()[-1]
-        print(result)
+        listIP.append(line.split()[-1])
 
+for i in listIP:
+    print(i)
+
+print(f"Found {len(listIP)} devices")
 
