@@ -16,11 +16,16 @@ print(f"Found {len(listIP)} devices")
 
 for ip in listIP:
     print(ip)
+    count = 0
     result = subprocess.run(['nmap','-F', ip], capture_output=True, text= True)
     listOfLine= result.stdout.splitlines()
     for line in listOfLine:
         if "open" in line:
+            count+=1
             print(line)
+
+    if count == 0:
+        print("no open ports")
     
 
 
