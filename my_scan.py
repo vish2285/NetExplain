@@ -12,8 +12,15 @@ for line in lines:
     if line.startswith("Nmap scan report for"):
         listIP.append(line.split()[-1])
 
-for i in listIP:
-    print(i)
-
 print(f"Found {len(listIP)} devices")
+
+for ip in listIP:
+    print(ip)
+    result = subprocess.run(['nmap','-F', ip], capture_output=True, text= True)
+    listOfLine= result.stdout.splitlines()
+    for line in listOfLine:
+        if "open" in line:
+            print(line)
+    
+
 
