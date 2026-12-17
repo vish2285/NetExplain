@@ -1,4 +1,5 @@
 import subprocess
+import json
 
 NETWORK = "10.0.0.0/24" #0-256 subnet all devices 
 
@@ -14,6 +15,7 @@ for line in lines:
 
 print(f"Found {len(listIP)} devices")
 
+devices= []
 for ip in listIP:
     result = subprocess.run(['nmap', '-F', ip], capture_output=True, text=True)
     listOfLine = result.stdout.splitlines()
@@ -33,8 +35,6 @@ for ip in listIP:
     if len(ports) == 0:
         print("    no open ports")
 
-    devices = []
-
     hashmap = {}
     hashmap["ip"] = ip
     hashmap["name"] = name
@@ -44,4 +44,5 @@ for ip in listIP:
 
 print(devices)
 
-    
+with open ("scan.json", 'w') as file:
+    json.dump(devices, file, indent=2)
