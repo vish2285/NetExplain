@@ -15,17 +15,33 @@ for line in lines:
 print(f"Found {len(listIP)} devices")
 
 for ip in listIP:
-    print(ip)
-    count = 0
-    result = subprocess.run(['nmap','-F', ip], capture_output=True, text= True)
-    listOfLine= result.stdout.splitlines()
+    result = subprocess.run(['nmap', '-F', ip], capture_output=True, text=True)
+    listOfLine = result.stdout.splitlines()
+
+    name = ''
+    ports = []                      # 1. empty list for this device's ports
+
     for line in listOfLine:
+        if line.startswith('MAC') and "(" in line:
+            name = line[line.find("("):]
         if "open" in line:
-            count+=1
-            print(line)
+            ports.append(line)      # 2. save instead of print
 
-    if count == 0:
-        print("no open ports")
+    print(ip, name)                 # 3. after the loop: IP first
+    for port in ports:
+        print("   ", port)
+    if len(ports) == 0:
+        print("    no open ports")
+
+    devices = []
+
+    hashmap = {}
+    hashmap["ip"] = ip
+    hashmap["name"] = name
+    hashmap['ports'] = ports
+
+    devices.append(hashmap)
+
+print(devices)
+
     
-
-
