@@ -29,7 +29,14 @@ for device in devices:
     Rules:
     - Only talk about the ports in the list.
     - Use only the facts given. Don't change the risk level.
-    - If a port's fact says unknown, say 'not sure' instead of guessing."""
+    - If a port's fact says unknown, say 'not sure' instead of guessing.
+    - If there are no open ports, say the device has nothing open and is low risk."""
 
     result = ollama.chat(model='llama3.2', messages=[{'role': 'user', 'content': question}])
     print(result["message"]["content"]) 
+    device["explanation"] = result["message"]["content"]
+
+with open("report.json", "w") as file:
+    json.dump(devices, file, indent=2)
+
+print("Saved report.json")
